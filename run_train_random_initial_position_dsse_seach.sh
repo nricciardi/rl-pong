@@ -20,7 +20,7 @@ checkpoint_dir=$1
 
 python3 -O ./src/dsse_search/random/train.py \
     --seed 42 \
-    --mode shared_cnn_mlp_fusion \
+    --mode shared_mlp \
     --checkpoint-dir $checkpoint_dir \
     --iters 100000 \
     --save-interval 10 \
@@ -32,14 +32,14 @@ python3 -O ./src/dsse_search/random/train.py \
     --gamma 0.95 \
     --clip-param 0.3 \
     --lambda 0.95 \
-    --training-batch-size 10240 \
-    --minibatch-size 2048 \
-    --epochs 5 \
+    --training-batch-size 8192 \
+    --minibatch-size 1024 \
+    --epochs 8 \
     --num-learners 1 \
     --num-gpus-per-learner 0.5 \
     --num-cpus-per-learner 1 \
     --entropy-coeff 0.01 \
-    --grid-size 40 \
+    --grid-size 30 \
     --timestep-limit 100 \
     --person-amount 1 \
     --dispersion-inc 0.1 \

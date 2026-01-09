@@ -179,7 +179,187 @@ reward_scheme = Reward(
 ![](cnn_mlp_4.png)
 
 
+### 5
 
+```
+Reward(
+        default=-0.15,
+        leave_grid=-1,
+        exceed_timestep=0,
+        drones_collision=0,
+        search_cell=0,
+        search_and_find=10,
+        proximity_threshold=1,
+    )
+```
+
+```
+python3 -O ./src/dsse_search/random/train.py \
+    --seed 42 \
+    --mode shared_cnn_mlp_fusion \
+    --checkpoint-dir $checkpoint_dir \
+    --iters 100000 \
+    --save-interval 10 \
+    --env-runners 6 \
+    --num-envs-per-env-runner 10 \
+    --num-cpus-per-env-runner 1 \
+    --num-gpus-per-env-runner 0 \
+    --lr 1e-4 \
+    --gamma 0.95 \
+    --clip-param 0.3 \
+    --lambda 0.95 \
+    --training-batch-size 10240 \
+    --minibatch-size 2048 \
+    --epochs 5 \
+    --num-learners 1 \
+    --num-gpus-per-learner 0.5 \
+    --num-cpus-per-learner 1 \
+    --entropy-coeff 0.01 \
+    --grid-size 40 \
+    --timestep-limit 100 \
+    --person-amount 1 \
+    --dispersion-inc 0.1 \
+    --drone-amount 3 \
+    --drone-speed 10 \
+    --detection-probability 1
+```
+
+```
+model_config={
+    "probability_matrix_cnn_conv2d": [1, 2, 4, 8],
+    "probability_matrix_cnn_kernel_sizes": [3, 3, 3, 3],
+    "probability_matrix_cnn_strides": [1, 2, 2, 2],
+    "probability_matrix_cnn_paddings": [1, 1, 1, 1],
+    "drone_coordinates_mlp_hiddens": [8, 8],
+    "drone_coordinates_mlp_dropout": 0,
+    "fusion_mlp_hiddens": [128, 128, 128],
+    "fusion_mlp_dropout": 0,
+}
+```
+
+![](cnn_mlp_5.png)
+
+
+### 6
+
+```
+Reward(
+        default=-0.15,
+        leave_grid=-1,
+        exceed_timestep=0,
+        drones_collision=0,
+        search_cell=0,
+        search_and_find=10,
+        proximity_threshold=1,
+    )
+```
+
+```
+python3 -O ./src/dsse_search/random/train.py \
+    --seed 42 \
+    --mode shared_cnn_mlp_fusion \
+    --checkpoint-dir $checkpoint_dir \
+    --iters 100000 \
+    --save-interval 10 \
+    --env-runners 6 \
+    --num-envs-per-env-runner 10 \
+    --num-cpus-per-env-runner 1 \
+    --num-gpus-per-env-runner 0 \
+    --lr 5e-5 \
+    --gamma 0.95 \
+    --clip-param 0.3 \
+    --lambda 0.95 \
+    --training-batch-size 10240 \
+    --minibatch-size 2048 \
+    --epochs 5 \
+    --num-learners 1 \
+    --num-gpus-per-learner 0.5 \
+    --num-cpus-per-learner 1 \
+    --entropy-coeff 0.01 \
+    --grid-size 40 \
+    --timestep-limit 100 \
+    --person-amount 1 \
+    --dispersion-inc 0.1 \
+    --drone-amount 3 \
+    --drone-speed 10 \
+    --detection-probability 1
+```
+
+```
+model_config={
+    "probability_matrix_cnn_conv2d": [1, 2, 4, 8],
+    "probability_matrix_cnn_kernel_sizes": [3, 3, 3, 3],
+    "probability_matrix_cnn_strides": [1, 2, 2, 2],
+    "probability_matrix_cnn_paddings": [1, 1, 1, 1],
+    "drone_coordinates_mlp_hiddens": [8, 8],
+    "drone_coordinates_mlp_dropout": 0,
+    "fusion_mlp_hiddens": [128, 128, 128],
+    "fusion_mlp_dropout": 0,
+}
+```
+
+![](cnn_mlp_5.png)
+
+
+### 7
+
+```
+Reward(
+        default=-0.15,
+        leave_grid=-1,
+        exceed_timestep=0,
+        drones_collision=0,
+        search_cell=0,
+        search_and_find=40,
+        proximity_threshold=0.05,
+    )
+```
+
+```
+model_config={
+    "probability_matrix_cnn_conv2d": [1, 16, 16, 32, 32],
+    "probability_matrix_cnn_kernel_sizes": [3, 3, 3, 3, 3],
+    "probability_matrix_cnn_strides": [1, 2, 1, 2, 1],
+    "probability_matrix_cnn_paddings": [1, 1, 1, 1, 1],
+    "drone_coordinates_mlp_hiddens": [16, 16],
+    "drone_coordinates_mlp_dropout": 0,
+    "fusion_mlp_hiddens": [512, 512],
+    "fusion_mlp_dropout": 0,
+}
+```
+
+```
+python3 -O ./src/dsse_search/random/train.py \
+    --seed 42 \
+    --mode shared_cnn_mlp_fusion \
+    --checkpoint-dir $checkpoint_dir \
+    --iters 100000 \
+    --save-interval 10 \
+    --env-runners 6 \
+    --num-envs-per-env-runner 10 \
+    --num-cpus-per-env-runner 1 \
+    --num-gpus-per-env-runner 0 \
+    --lr 1e-4 \
+    --gamma 0.95 \
+    --clip-param 0.3 \
+    --lambda 0.95 \
+    --training-batch-size 10240 \
+    --minibatch-size 2048 \
+    --epochs 5 \
+    --num-learners 1 \
+    --num-gpus-per-learner 0.5 \
+    --num-cpus-per-learner 1 \
+    --entropy-coeff 0.01 \
+    --grid-size 30 \
+    --timestep-limit 100 \
+    --person-amount 1 \
+    --dispersion-inc 0.1 \
+    --drone-amount 3 \
+    --drone-speed 10 \
+    --detection-probability 1
+```
+
+![](cnn_mlp_7.png)
 
 
 
@@ -583,6 +763,10 @@ Reward(
         proximity_threshold=1,
     )
 ```
+
+![](mlp_9.png)
+
+### 10
 
 
 ## Attention Module

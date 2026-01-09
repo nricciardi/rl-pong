@@ -12,7 +12,7 @@ class EnvSpecificArgs(CommonEnvSpecificArgs):
 
 @dataclass
 class TrainingArgs(CommonTrainingArgs, EnvSpecificArgs):
-    mode: Literal["independent", "shared_mlp", "shared_cnn_mlp_fusion", "shared_attention"]
+    mode: Literal["independent", "shared_mlp", "shared_mlpv2", "shared_cnn_mlp_fusion", "shared_attention"]
 
 
 @dataclass

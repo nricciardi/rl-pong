@@ -36,7 +36,7 @@
             "program": "${workspaceFolder}/src/dsse_search/random/eval.py",
             "console": "integratedTerminal",
             "args": [
-                "--checkpoint-path", "${workspaceFolder}/checkpoints/dsse_search/random_person_and_drone_initial_position/d3_p1_g40/PPO_2025-12-20_20-28-35/PPO_random_person_and_drone_initial_position_environment_creator_v2_139fd_00000_0_clip_param=0.3000,entropy_coeff=0.0100,gamma=0.9_2025-12-20_20-28-35/checkpoint_000077",
+                "--checkpoint-path", "${workspaceFolder}/checkpoints/dsse_search/random_person_and_drone_initial_position/d3_p1_g40/PPO_2025-12-27_12-40-53/PPO_random_person_and_drone_initial_position_environment_creator_v2_e642c_00000_0_clip_param=0.3000,entropy_coeff=0.0100,gamma=0.9_2025-12-27_12-40-53/checkpoint_000119",
                 "--n-episodes", "100",
                 "--sleep-time", "0",
                 "--grid-size", "40",
@@ -46,7 +46,7 @@
                 "--drone-amount", "3",
                 "--drone-speed", "10",
                 "--detection-probability", "1",
-                "--setup-sleep-time", "5"
+                "--setup-sleep-time", "10"
             ],
             "justMyCode": false,
             "env": {

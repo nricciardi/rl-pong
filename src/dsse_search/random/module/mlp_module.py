@@ -114,8 +114,8 @@ class DsseSearchMlpRLModule(TorchRLModule, ValueFunctionAPI):
         com_y_expanded = com_y_float.view(batch_size, 1, 1)
         com_x_expanded = com_x_float.view(batch_size, 1, 1)
 
-        var_y = (pdf * (grid_y - com_y_expanded) ** 2).sum(dim=(1, 2))
-        var_x = (pdf * (grid_x - com_x_expanded) ** 2).sum(dim=(1, 2))
+        var_y = (pdf * (grid_y - com_y_expanded)).sum(dim=(1, 2))
+        var_x = (pdf * (grid_x - com_x_expanded)).sum(dim=(1, 2))
 
 
 

@@ -63,17 +63,22 @@ def simulate(
                 if rl_module is None:
                     raise ValueError(f"RL module for policy ID '{policy_id}' not found.")
 
-                if not isinstance(agent_obs, dict):
-                    inputs = {
-                        "obs": torch.Tensor([agent_obs]) if not torch.is_tensor(agent_obs) else agent_obs,
-                    }
-                else:
+                if isinstance(agent_obs, dict):
                     if "obs" in agent_obs:
                         inputs = agent_obs
                     else:
                         inputs = {
                             "obs": agent_obs
                         }
+                elif isinstance(agent_obs, np.ndarray):
+                    inputs = {
+                        "obs": torch.Tensor([agent_obs]) if not torch.is_tensor(agent_obs) else agent_obs,
+                    }
+                else:
+                    inputs = {
+                        "obs": agent_obs
+                    }
+                    
                 
                 with torch.no_grad():
                     if explore:

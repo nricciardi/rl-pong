@@ -8,6 +8,7 @@ from dsse_search.random.cli import EnvSpecificArgs, EvalArgs, TrainingArgs
 from dsse_search.random.module.attention_module import DsseSearchAttentionRLModule
 from dsse_search.random.module.cnn_mlp_fusion_module import DsseSearchCnnMlpFusionRLModule
 from dsse_search.random.module.mlp_module import DsseSearchMlpRLModule
+from dsse_search.random.module.mlp_module_v2 import DsseSearchMlpV2RLModule
 
 
 def apply_environment_config(config: PPOConfig, args: EnvSpecificArgs, env_name: str) -> PPOConfig:
@@ -39,7 +40,7 @@ def apply_policy_config(config: PPOConfig, mode: str) -> PPOConfig:
                         rl_module_spec=RLModuleSpec(
                             module_class=DsseSearchCnnMlpFusionRLModule,
                             model_config={
-                                "probability_matrix_cnn_conv2d": [1, 8, 16, 32],
+                                "probability_matrix_cnn_conv2d": [1, 16, 32, 32],
                                 "probability_matrix_cnn_kernel_sizes": [3, 3, 3, 3],
                                 "probability_matrix_cnn_strides": [1, 2, 2, 2],
                                 "probability_matrix_cnn_paddings": [1, 1, 1, 1],
@@ -63,7 +64,7 @@ def apply_policy_config(config: PPOConfig, mode: str) -> PPOConfig:
                         rl_module_spec=RLModuleSpec(
                             module_class=DsseSearchMlpRLModule,
                             model_config={
-                                "mlp_hiddens": [128, 128, 128],
+                                "mlp_hiddens": [64, 64, 64, 64, 64, 64],
                                 "mlp_dropout": 0,
                             }
                         )   
@@ -73,6 +74,29 @@ def apply_policy_config(config: PPOConfig, mode: str) -> PPOConfig:
                             "shared_mlp",
                         },
                         policy_mapping_fn=lambda agent_id, *args, **kwargs: "shared_mlp"
+                    )
+                )
+    
+    elif mode == "shared_mlpv2":
+        return (config
+                    .rl_module(
+                        rl_module_spec=RLModuleSpec(
+                            module_class=DsseSearchMlpV2RLModule,
+                            model_config={
+                                "query_dim": 2,
+                                "grid_embedding_dim": 8,
+                                "grid_encoder_mlp_hiddens": [8, 8, 8],
+                                "grid_encoder_mlp_dropout": 0,
+                                "mlp_hiddens": [128, 128],
+                                "mlp_dropout": 0,
+                            }
+                        )   
+                    )
+                    .multi_agent(
+                        policies={
+                            "shared_mlpv2",
+                        },
+                        policy_mapping_fn=lambda agent_id, *args, **kwargs: "shared_mlpv2"
                     )
                 )
     
